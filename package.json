@@ -1,0 +1,27 @@
+{
+  "name": "cypress-tests",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+ "scripts": {
+    "test": "cypress run",
+    "cy:open": "cypress open",
+    "cy:run": "cypress run",
+    "cy:run:chrome": "cypress run --browser chrome"
+},
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/loopchoker/cypress-tests.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/loopchoker/cypress-tests/issues"
+  },
+  "homepage": "https://github.com/loopchoker/cypress-tests#readme",
+  "devDependencies": {
+    "cypress": "^16.5.0"
+  }
+}
