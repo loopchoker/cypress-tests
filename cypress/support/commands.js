@@ -7,22 +7,6 @@
 // commands please read more here:
 // https://on.cypress.io/custom-commands
 // ***********************************************
-//
-//
-// -- This is a parent command --
-// Cypress.Commands.add('login', (email, password) => { ... })
-//
-//
-// -- This is a child command --
-// Cypress.Commands.add('drag', { prevSubject: 'element'}, (subject, options) => { ... })
-//
-//
-// -- This is a dual command --
-// Cypress.Commands.add('dismiss', { prevSubject: 'optional'}, (subject, options) => { ... })
-//
-//
-// -- This will overwrite an existing command --
-// Cypress.Commands.overwrite('visit', (originalFn, url, options) => { ... })
 
 Cypress.Commands.add("visitWithAuth", (path = "/") => {
     cy.env(["authUsername", "authPassword"]).then(({ authUsername, authPassword }) => {
@@ -33,4 +17,33 @@ Cypress.Commands.add("visitWithAuth", (path = "/") => {
             },
         });
     });
+});
+
+// pass hide
+Cypress.Commands.overwrite("type", (originalFn, element, text, options) => {
+    if (options && options.sensitive) {
+        options.log = false;
+
+        Cypress.log({
+            $el: element,
+            name: "type",
+            message: "*".repeat(text.length),
+        });
+    }
+
+    return originalFn(element, text, options);
+});
+
+// custom login via visitWithAuth
+Cypress.Commands.add("login", (email, password) => {
+    cy.visitWithAuth("/");
+
+    cy.contains("button", "Sign In").click();
+    cy.contains(".modal-title", "Log in").should("be.visible");
+
+    cy.get("#signinEmail").clear().type(email);
+    cy.get("#signinPassword").clear().type(password, { sensitive: true });
+
+    cy.get(".modal-footer button.btn-primary").contains("Login").click();
+    cy.url().should("include", "/panel/garage");
 });
