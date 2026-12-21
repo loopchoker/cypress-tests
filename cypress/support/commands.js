@@ -23,3 +23,14 @@
 //
 // -- This will overwrite an existing command --
 // Cypress.Commands.overwrite('visit', (originalFn, url, options) => { ... })
+
+Cypress.Commands.add("visitWithAuth", (path = "/") => {
+    cy.env(["authUsername", "authPassword"]).then(({ authUsername, authPassword }) => {
+        cy.visit(path, {
+            auth: {
+                username: authUsername,
+                password: authPassword,
+            },
+        });
+    });
+});
